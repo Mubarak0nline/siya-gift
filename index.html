@@ -1,0 +1,3742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>What Siyamthanda Means To Me — 28 December</title>
+
+  <!-- Editorial & Monospace Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --obsidian: #0d0e11;
+      --ivory: #f6f2e9;
+      --ink-muted: rgba(246, 242, 233, 0.72);
+      --brass: #c5a665;
+      --brass-light: #e2ca95;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .serif { font-family: var(--font-serif); font-weight: 300; }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* Subtle film grain overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* Long scroll runway so one wheel flick doesn't jump to the bottom */
+    .scroll-track {
+      position: relative;
+      height: 1200vh;
+      width: 100%;
+    }
+
+    .stage-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+
+    #cineCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       PERSISTENT CHROME (TOP BAR, RIGHT PROGRESS RAIL, MINI-PLAYER DOCK)
+       ========================================================================= */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 800;
+      padding: 22px clamp(18px, 4vw, 44px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .hud-top > * {
+      pointer-events: auto;
+    }
+
+    .chapter-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ivory);
+      background: rgba(13, 14, 17, 0.48);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(246, 242, 233, 0.12);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .chapter-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass-light);
+      box-shadow: 0 0 10px rgba(226, 202, 149, 0.7);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(13, 14, 17, 0.56);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 166, 101, 0.35);
+      color: var(--brass-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-out-expo), border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--brass-light);
+      background: rgba(197, 166, 101, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .icon-btn.spinning svg {
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Right Progress Rail */
+    .progress-rail {
+      position: fixed;
+      right: clamp(12px, 2.2vw, 28px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .rail-track {
+      position: relative;
+      width: 1px;
+      height: 120px;
+      background: rgba(246, 242, 233, 0.18);
+    }
+
+    .rail-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--brass), var(--brass-light));
+      box-shadow: 0 0 8px rgba(226, 202, 149, 0.5);
+    }
+
+    .rail-pct {
+      color: var(--brass-light);
+      font-size: 0.6rem;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 640px) {
+      .progress-rail { display: none; }
+    }
+
+    /* Persistent Bottom-Corner Mini-Player Dock (Iframe NEVER unmounts or uses display:none) */
+    .player-dock {
+      position: fixed;
+      bottom: clamp(14px, 2.6vw, 26px);
+      right: clamp(14px, 3vw, 32px);
+      width: min(350px, calc(100vw - 28px));
+      z-index: 860;
+      background: rgba(13, 14, 17, 0.9);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(197, 166, 101, 0.36);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+      transition: transform 0.45s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dock-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .dock-disc {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(226, 202, 149, 0.45);
+      background: radial-gradient(circle, #e2ca95 0 22%, #18181b 24% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-disc.spinning {
+      animation: spin 5s linear infinite;
+    }
+
+    .dock-titles {
+      min-width: 0;
+    }
+
+    .dock-kicker {
+      display: block;
+      font-size: 0.54rem;
+      color: var(--brass-light);
+      letter-spacing: 0.16em;
+    }
+
+    .dock-track {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .dock-btn {
+      background: rgba(246, 242, 233, 0.05);
+      border: 1px solid rgba(246, 242, 233, 0.16);
+      color: var(--ivory);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dock-btn:hover {
+      border-color: var(--brass-light);
+      background: rgba(197, 166, 101, 0.16);
+    }
+
+    /* Collapse via max-height/opacity/pointer-events — NEVER display:none so Spotify keeps playing */
+    .dock-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      margin-top: 0;
+      transition: max-height 0.45s var(--ease-out-expo), opacity 0.35s ease, margin-top 0.35s ease;
+    }
+
+    .player-dock.open .dock-body {
+      max-height: 160px;
+      opacity: 1;
+      pointer-events: auto;
+      margin-top: 10px;
+    }
+
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0 2px;
+    }
+
+    .play-pause-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--brass-light);
+      background: rgba(197, 166, 101, 0.16);
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .play-pause-btn:hover {
+      background: rgba(197, 166, 101, 0.3);
+      transform: scale(1.06);
+    }
+
+    .audio-progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .audio-seek {
+      width: 100%;
+      accent-color: var(--brass-light);
+      cursor: pointer;
+      height: 4px;
+    }
+
+    .audio-time-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.54rem;
+      color: var(--ink-muted);
+    }
+
+    .dock-swap-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .dock-swap-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(246, 242, 233, 0.14);
+      color: var(--ink-muted);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .dock-swap-btn.active {
+      border-color: var(--brass-light);
+      color: var(--brass-light);
+      background: rgba(197, 166, 101, 0.14);
+    }
+
+    .dock-body iframe {
+      width: 100%;
+      height: 80px;
+      border: none;
+      border-radius: 8px;
+      background: #181818;
+      display: block;
+    }
+    /* Scene 0: Cover & Floating Album Sleeves Above Turntable */
+    .cover-content {
+      text-align: center;
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover-meta {
+      color: var(--brass-light);
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .cover-title {
+      font-size: clamp(2.5rem, 6.8vw, 5.4rem);
+      letter-spacing: -0.025em;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+
+    .cover-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .turntable-stage {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 auto 22px;
+    }
+
+    .floating-sleeves {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(12px, 3vw, 28px);
+      width: 100%;
+      margin-bottom: 26px;
+      min-height: 158px;
+    }
+
+    .album-sleeve {
+      position: relative;
+      width: clamp(104px, 22vw, 152px);
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      color: var(--ivory);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      animation: floatSleeve 4.6s ease-in-out infinite;
+      transition: transform 0.65s var(--ease-out-expo), opacity 0.55s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .album-sleeve[data-idx="0"] {
+      background: linear-gradient(145deg, rgba(197, 166, 101, 0.36), rgba(40, 29, 14, 0.86));
+      animation-delay: 0s;
+    }
+
+    .album-sleeve[data-idx="1"] {
+      background: linear-gradient(145deg, rgba(223, 161, 164, 0.34), rgba(56, 22, 34, 0.86));
+      animation-delay: -1.5s;
+    }
+
+    .album-sleeve[data-idx="2"] {
+      background: linear-gradient(145deg, rgba(115, 162, 209, 0.32), rgba(14, 24, 42, 0.88));
+      animation-delay: -3.0s;
+    }
+
+    @keyframes floatSleeve {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-10px) rotate(0.8deg); }
+    }
+
+    .album-sleeve:hover {
+      border-color: var(--brass-light);
+      box-shadow: 0 28px 56px rgba(0, 0, 0, 0.6), 0 0 24px rgba(226, 202, 149, 0.25);
+    }
+
+    .sleeve-peek {
+      position: absolute;
+      top: 10%;
+      right: -14px;
+      width: 44%;
+      height: 80%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e2ca95 0 18%, #151619 20% 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: -1;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    .album-sleeve:hover .sleeve-peek {
+      transform: translateX(10px) rotate(35deg);
+    }
+
+    .album-sleeve .mono {
+      font-size: 0.52rem;
+      color: var(--brass-light);
+      letter-spacing: 0.14em;
+    }
+
+    .album-sleeve .sleeve-title {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      line-height: 1.1;
+      font-weight: 400;
+    }
+
+    .album-sleeve.dimmed {
+      opacity: 0.18;
+      transform: scale(0.88) translateY(-10px);
+      animation: none;
+    }
+
+    .album-sleeve.dropping {
+      animation: none;
+      z-index: 6;
+      opacity: 0.35;
+      transform: scale(0.94) translateY(-10px);
+    }
+
+    /* Flying Vinyl Disc & Landing Shockwave */
+    .flying-vinyl {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 950;
+      background:
+        repeating-radial-gradient(circle, rgba(255,255,255,0.035) 0 1px, transparent 1px 4px),
+        radial-gradient(circle, #e2ca95 0 12%, #6b2435 13% 30%, #141519 31% 100%);
+      border: 1px solid rgba(246, 242, 233, 0.25);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72), 0 0 24px rgba(226, 202, 149, 0.22);
+      will-change: transform, opacity;
+    }
+
+    .platter-ripple {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--brass-light);
+      opacity: 0;
+      transform: scale(0.82);
+      pointer-events: none;
+    }
+
+    .platter-wrap.impact .platter-ripple {
+      animation: platterRipple 0.75s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes platterRipple {
+      0% { opacity: 0.85; transform: scale(0.85); }
+      100% { opacity: 0; transform: scale(1.42); }
+    }
+
+    .platter-wrap.impact {
+      animation: platterBump 0.32s var(--ease-out-expo);
+    }
+
+    @keyframes platterBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.955); }
+      100% { transform: scale(1); }
+    }
+
+    /* Visual Turntable Platter Directly Below Floating Sleeves */
+    .platter-wrap {
+      position: relative;
+      width: 214px;
+      height: 214px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.08), transparent 45%),
+        radial-gradient(circle, #1e2028 0%, #101116 68%, #0a0b0e 100%);
+      border: 2px solid rgba(226, 202, 149, 0.28);
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.78),
+        0 0 0 6px rgba(13, 14, 17, 0.75),
+        0 0 0 7px rgba(226, 202, 149, 0.14),
+        inset 0 0 32px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.8s ease;
+    }
+
+    .platter-wrap.spinning {
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.78),
+        0 0 38px rgba(226, 202, 149, 0.18),
+        0 0 0 6px rgba(13, 14, 17, 0.75),
+        0 0 0 7px rgba(226, 202, 149, 0.34),
+        inset 0 0 32px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Strobe dots ring along platter edge */
+    .platter-strobe {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 2px dotted rgba(226, 202, 149, 0.32);
+      pointer-events: none;
+    }
+
+    .platter-wrap.spinning .platter-strobe {
+      animation: spin 12s linear infinite;
+    }
+
+    /* Subtle warm power LED */
+    .platter-led {
+      position: absolute;
+      bottom: 14px;
+      left: 22px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6b532b;
+      box-shadow: 0 0 4px rgba(226, 202, 149, 0.2);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .platter-wrap.spinning .platter-led {
+      background: #ffe7a8;
+      box-shadow: 0 0 10px rgba(255, 231, 168, 0.9), 0 0 18px rgba(226, 202, 149, 0.55);
+    }
+
+    .turntable-disc {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle, rgba(255,255,255,0.038) 0 1px, transparent 1px 3.5px),
+        conic-gradient(from 40deg, rgba(255,255,255,0.09) 0deg 28deg, transparent 58deg 190deg, rgba(255,255,255,0.07) 215deg 245deg, transparent 275deg 360deg),
+        radial-gradient(circle, #e2ca95 0 11%, #6b2435 12% 28%, #1a1b20 29% 30%, #111216 31% 100%);
+      border: 1px solid rgba(246, 242, 233, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.55;
+      transform: scale(0.92);
+      transition: opacity 0.6s ease, transform 0.8s var(--ease-out-expo);
+    }
+
+    .platter-wrap.loaded .turntable-disc {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .platter-wrap.spinning .turntable-disc {
+      animation: spin 4.2s linear infinite;
+    }
+
+    .platter-spindle {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff6da, #b8944f);
+      box-shadow: 0 0 10px rgba(226, 202, 149, 0.8), 0 2px 4px rgba(0, 0, 0, 0.7);
+      z-index: 2;
+    }
+
+    .tonearm {
+      position: absolute;
+      top: 16px;
+      right: -18px;
+      width: 82px;
+      height: 5px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #f4e6c6, #b59a64 55%, #6e5932);
+      transform-origin: 68px center;
+      transform: rotate(-54deg);
+      transition: transform 0.95s var(--ease-out-expo);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+      z-index: 5;
+    }
+
+    /* Gimbal pivot base + counterweight */
+    .tonearm::before {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: -9px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #e2ca95, #5e4b28 70%, #241d11);
+      border: 1px solid rgba(255, 240, 200, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Headshell & stylus cartridge */
+    .tonearm::after {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: -3px;
+      width: 18px;
+      height: 11px;
+      border-radius: 3px 2px 2px 3px;
+      background: linear-gradient(180deg, #f6f2e9, #9a968c);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      transform: rotate(10deg);
+    }
+
+    .platter-wrap.spinning .tonearm {
+      transform: rotate(-21deg);
+    }
+
+    .turntable-disc {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px),
+        radial-gradient(circle, #e2ca95 0 12%, #6b2435 13% 30%, #141519 31% 100%);
+      border: 1px solid rgba(246, 242, 233, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.45;
+      transform: scale(0.92);
+      transition: opacity 0.6s ease, transform 0.8s var(--ease-out-expo);
+    }
+
+    .platter-wrap.loaded .turntable-disc {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .platter-wrap.spinning .turntable-disc {
+      animation: spin 4.5s linear infinite;
+    }
+
+    .platter-spindle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brass-light);
+      box-shadow: 0 0 10px rgba(226, 202, 149, 0.7);
+    }
+
+    .tonearm {
+      position: absolute;
+      top: 6px;
+      right: -12px;
+      width: 68px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #b8a378, #f2e2bb);
+      transform-origin: right center;
+      transform: rotate(-52deg);
+      transition: transform 0.9s var(--ease-out-expo);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .tonearm::before {
+      content: "";
+      position: absolute;
+      right: -6px;
+      top: -5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .tonearm::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: -2px;
+      width: 12px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--ivory);
+    }
+
+    .platter-wrap.spinning .tonearm {
+      transform: rotate(-22deg);
+    }
+
+    .now-spinning-prompt {
+      margin-top: 12px;
+      color: var(--brass-light);
+      min-height: 1.4em;
+    }
+
+    .scroll-hint {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--brass-light);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 640px) {
+      .progress-rail { display: none; }
+    }
+
+    /* Collapsible Spotify Drawer */
+    .player-drawer {
+      position: fixed;
+      top: 72px;
+      right: clamp(18px, 4vw, 44px);
+      width: min(330px, calc(100vw - 36px));
+      background: rgba(13, 14, 17, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(197, 166, 101, 0.35);
+      padding: 16px;
+      z-index: 850;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+    }
+
+    .player-drawer.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .player-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--brass-light);
+    }
+
+    .player-drawer iframe {
+      width: 100%;
+      height: 80px;
+      border: none;
+      border-radius: 6px;
+      background: #181818;
+    }
+
+    /* =========================================================================
+       LAYERED DOM SCENE OVERLAYS (SMOOTHLY SCRUBBED BY SCROLL)
+       ========================================================================= */
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 88px clamp(20px, 6vw, 72px) 48px;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .scene-layer.interactive {
+      pointer-events: auto;
+    }
+
+    /* Scene 0: Cover & Vinyl Selector */
+    .cover-content {
+      text-align: center;
+      max-width: 920px;
+      width: 100%;
+    }
+
+    .cover-meta {
+      color: var(--brass-light);
+      margin-bottom: 18px;
+      opacity: 0.9;
+    }
+
+    .cover-title {
+      font-size: clamp(2.8rem, 7.6vw, 6.2rem);
+      letter-spacing: -0.025em;
+      color: var(--ivory);
+      margin-bottom: 14px;
+    }
+
+    .cover-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: var(--ink-muted);
+      margin-bottom: 42px;
+    }
+
+    .vinyl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 780px;
+      margin: 0 auto 38px;
+    }
+
+    @media (max-width: 700px) {
+      .vinyl-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        max-width: 340px;
+        margin-bottom: 24px;
+      }
+    }
+
+    .vinyl-opt {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(246, 242, 233, 0.14);
+      padding: 16px 18px;
+      text-align: left;
+      color: var(--ivory);
+      cursor: pointer;
+      transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s var(--ease-out-expo);
+    }
+
+    .vinyl-opt:hover {
+      border-color: rgba(197, 166, 101, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .vinyl-opt.active {
+      border-color: var(--brass-light);
+      background: rgba(197, 166, 101, 0.12);
+    }
+
+    .vinyl-opt .mono {
+      color: var(--brass-light);
+      font-size: 0.58rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .vinyl-opt .title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+    }
+
+    .scroll-hint {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--brass-light);
+      opacity: 0.8;
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, var(--brass-light), transparent);
+      animation: pulseLine 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { transform: scaleY(0.7); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* Scene 1: Route Narrative Overlay */
+    .route-overlay {
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding-bottom: clamp(48px, 10vh, 96px);
+    }
+
+    .route-card {
+      max-width: 440px;
+      border-left: 1px solid var(--brass-light);
+      padding: 6px 0 6px 20px;
+      background: linear-gradient(90deg, rgba(13, 14, 17, 0.55) 0%, transparent 100%);
+    }
+
+    .route-card .mono {
+      color: var(--brass-light);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .route-card h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .route-card p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(246, 242, 233, 0.82);
+    }
+
+    /* Scene 2: The Usual — Vanilla Iced Latte Receipt Overlay */
+    .latte-overlay {
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    @media (max-width: 820px) {
+      .latte-overlay {
+        justify-content: flex-end;
+        align-items: center;
+        padding-bottom: 6vh;
+      }
+    }
+
+    .receipt-panel {
+      max-width: 390px;
+      width: 100%;
+      background: rgba(15, 16, 20, 0.62);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 202, 149, 0.25);
+      padding: clamp(22px, 3vw, 34px);
+    }
+
+    .receipt-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(226, 202, 149, 0.28);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      color: var(--brass-light);
+    }
+
+    .receipt-line {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      line-height: 1.8;
+      color: var(--ivory);
+      opacity: 0.15;
+      transform: translateY(6px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .receipt-line.lit {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .receipt-quote {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(226, 202, 149, 0.28);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--brass-light);
+    }
+
+    /* Scene 3: Choir Notes Overlay */
+    .choir-overlay {
+      justify-content: space-between;
+      padding-top: 15vh;
+      padding-bottom: 12vh;
+      text-align: center;
+    }
+
+    .choir-title {
+      font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+      max-width: 680px;
+    }
+
+    .note-strip {
+      display: flex;
+      justify-content: center;
+      gap: clamp(14px, 4vw, 36px);
+      margin-top: 12px;
+    }
+
+    .choir-note-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(19, 23, 38, 0.7);
+      border: 1px solid rgba(226, 202, 149, 0.45);
+      color: var(--brass-light);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s var(--ease-out-expo), background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .choir-note-btn:hover,
+    .choir-note-btn.active {
+      transform: scale(1.18);
+      background: rgba(226, 202, 149, 0.2);
+      box-shadow: 0 0 24px rgba(226, 202, 149, 0.4);
+    }
+
+    .choir-line-out {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+      color: var(--ivory);
+      min-height: 2.8em;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Scene 4: Open Water — Future Sailor Overlay */
+    .ocean-overlay {
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: 14vh;
+      padding-bottom: 10vh;
+    }
+
+    .ocean-headings {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 140px));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .ocean-headings {
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+    }
+
+    .heading-card {
+      background: rgba(11, 16, 27, 0.56);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 202, 149, 0.22);
+      padding: 14px 14px;
+      color: var(--ivory);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .heading-card.active,
+    .heading-card:hover {
+      border-color: var(--brass-light);
+      background: rgba(197, 166, 101, 0.16);
+    }
+
+    .heading-card .mono {
+      color: var(--brass-light);
+      font-size: 0.58rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .ocean-caption {
+      max-width: 560px;
+      border-left: 1px solid var(--brass-light);
+      padding-left: 18px;
+    }
+
+    .ocean-caption p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+      line-height: 1.45;
+    }
+
+    /* Scene 5: Finale — Peeling 7-Petal Velvet Rose */
+    .rose-overlay {
+      justify-content: center;
+      text-align: center;
+      padding-top: 84px;
+      padding-bottom: 44px;
+      gap: 6px;
+    }
+
+    .rose-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 18px auto 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 4;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .rose-core {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff0c9 0%, #e2ca95 45%, #8a5e28 100%);
+      box-shadow: 0 0 28px rgba(226, 202, 149, 0.55);
+      transition: transform 1.2s var(--ease-out-expo), box-shadow 1.2s ease;
+      z-index: 3;
+    }
+
+    .rose-stage.bloomed .rose-core {
+      transform: scale(1.9);
+      box-shadow: 0 0 76px rgba(226, 202, 149, 0.92);
+    }
+
+    .petal {
+      position: absolute;
+      width: 82px;
+      height: 106px;
+      border-radius: 54% 46% 42% 58% / 68% 58% 42% 32%;
+      transform-origin: center 88%;
+      border: 1px solid rgba(255, 224, 224, 0.18);
+      box-shadow:
+        inset 0 -14px 26px rgba(32, 6, 12, 0.45),
+        inset 0 8px 18px rgba(255, 210, 215, 0.14),
+        0 8px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.9s var(--ease-out-expo), opacity 0.6s ease;
+      pointer-events: none;
+    }
+
+    .petal.inner {
+      width: 60px;
+      height: 78px;
+      z-index: 2;
+      border-radius: 50% 50% 44% 56% / 62% 62% 38% 38%;
+    }
+
+    .petal.peeled {
+      opacity: 0;
+      transform: scale(0.8) translateY(18px) !important;
+    }
+
+    /* Full-screen layer for gyroscope-sensitive falling & settled rose petals */
+    .petal-physics-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 780;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .falling-petal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 44px;
+      border-radius: 54% 46% 42% 58% / 68% 58% 42% 32%;
+      border: 1px solid rgba(255, 224, 224, 0.2);
+      box-shadow:
+        inset 0 -8px 14px rgba(32, 6, 12, 0.42),
+        0 6px 14px rgba(0, 0, 0, 0.25);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .petal.peeled {
+      opacity: 0;
+      transform: translate(var(--dx, 45px), 270px) rotate(var(--dr, 95deg)) scale(0.7) !important;
+    }
+
+    .letter-ribbon {
+      position: relative;
+      z-index: 5;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 28vh;
+      overflow-y: auto;
+      padding: 6px 16px;
+    }
+
+    .letter-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.12rem, 2.1vw, 1.48rem);
+      line-height: 1.5;
+      color: var(--ivory);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .letter-line.shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .signoff {
+      position: relative;
+      z-index: 5;
+      margin-top: 10px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+
+    .signoff.shown {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .signoff p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--brass-light);
+      margin-bottom: 12px;
+    }
+
+    .replay-btn {
+      background: rgba(13, 14, 17, 0.56);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(197, 166, 101, 0.42);
+      color: var(--brass-light);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .replay-btn:hover {
+      background: rgba(197, 166, 101, 0.18);
+      border-color: var(--brass-light);
+      transform: translateY(-1px);
+    }
+
+    /* Interactive iPhone iMessage Window */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+      transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo), filter 0.9s var(--ease-out-expo);
+    }
+
+    .intro-overlay.morph-out {
+      opacity: 0;
+      transform: scale(1.06);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .chat-shell {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      border: none;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 1;
+      transform: none;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    }
+
+    .chat-shell .ios-status-bar,
+    .chat-shell .chat-header,
+    .chat-shell .chat-messages,
+    .chat-shell .chat-suggestions,
+    .chat-shell .chat-composer {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .chat-shell.open {
+      display: flex;
+    }
+
+    .chat-shell.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Authentic iOS Status Bar */
+    .ios-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 24px 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(28, 28, 30, 0.88);
+    }
+
+    .ios-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ios-signal {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 10px;
+    }
+
+    .ios-signal span {
+      width: 2.5px;
+      background: #ffffff;
+      border-radius: 1px;
+    }
+
+    .ios-battery {
+      width: 21px;
+      height: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 3px;
+      padding: 1px;
+      position: relative;
+      display: inline-flex;
+    }
+
+    .ios-battery::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 2.5px;
+      width: 1.5px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 0 1px 1px 0;
+    }
+
+    .ios-battery-fill {
+      width: 82%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 1.5px;
+    }
+
+    /* Frosted iMessage Navigation Header */
+    .chat-header {
+      padding: 4px 14px 10px;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(28, 28, 30, 0.88);
+      backdrop-filter: blur(22px);
+    }
+
+    .ios-back {
+      color: #0a84ff;
+      font-size: 1.35rem;
+      font-weight: 400;
+      width: 44px;
+      display: flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .ios-contact-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .chat-header .notif-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      background: linear-gradient(180deg, #a4aab4, #6f7580);
+      border: none;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    }
+
+    .chat-contact-name {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .chat-contact-status {
+      font-size: 0.58rem;
+      color: rgba(255, 255, 255, 0.52);
+      letter-spacing: 0.01em;
+    }
+
+    .ios-facetime {
+      width: 44px;
+      display: flex;
+      justify-content: flex-end;
+      color: #0a84ff;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 14px 12px 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #000000;
+      scroll-behavior: smooth;
+    }
+
+    .ios-timestamp {
+      text-align: center;
+      font-size: 0.65rem;
+      color: rgba(235, 235, 245, 0.52);
+      margin: 4px 0 8px;
+      font-weight: 500;
+    }
+
+    .msg-bubble {
+      position: relative;
+      max-width: 76%;
+      padding: 8px 13px;
+      border-radius: 18px;
+      font-size: 0.96rem;
+      line-height: 1.32;
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      animation: msgIn 0.34s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes msgIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* iOS Dark Mode Received Grey Bubble + Tail */
+    .msg-them {
+      align-self: flex-start;
+      background: #262629;
+      color: #ffffff;
+      margin-left: 4px;
+    }
+
+    .msg-them::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -6px;
+      width: 14px;
+      height: 16px;
+      background: #262629;
+      border-bottom-right-radius: 12px;
+      z-index: 0;
+    }
+
+    .msg-them::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -12px;
+      width: 12px;
+      height: 18px;
+      background: #000000;
+      border-bottom-right-radius: 10px;
+      z-index: 0;
+    }
+
+    /* iOS Dark Mode Sent Blue Bubble + Tail */
+    .msg-me {
+      align-self: flex-end;
+      background: #0a84ff;
+      color: #ffffff;
+      font-weight: 400;
+      margin-right: 4px;
+    }
+
+    .msg-me::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: -6px;
+      width: 14px;
+      height: 16px;
+      background: #0a84ff;
+      border-bottom-left-radius: 12px;
+      z-index: 0;
+    }
+
+    .msg-me::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: -12px;
+      width: 12px;
+      height: 18px;
+      background: #000000;
+      border-bottom-left-radius: 10px;
+      z-index: 0;
+    }
+
+    .ios-delivered {
+      align-self: flex-end;
+      font-size: 0.64rem;
+      color: rgba(235, 235, 245, 0.55);
+      margin-right: 6px;
+      margin-top: -2px;
+      font-weight: 500;
+    }
+
+    /* Authentic iMessage Typing Indicator Bubble */
+    .typing-bubble {
+      position: relative;
+      align-self: flex-start;
+      background: #262629;
+      border-radius: 18px;
+      margin-left: 4px;
+      padding: 11px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .typing-bubble::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -6px;
+      width: 14px;
+      height: 16px;
+      background: #262629;
+      border-bottom-right-radius: 12px;
+    }
+
+    .typing-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -12px;
+      width: 12px;
+      height: 18px;
+      background: #000000;
+      border-bottom-right-radius: 10px;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8e8e93;
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    .chat-suggestions {
+      display: flex;
+      gap: 8px;
+      padding: 2px 12px 6px;
+      background: #000000;
+      flex-wrap: wrap;
+      min-height: 0;
+    }
+
+    .suggest-chip {
+      background: #1c1c1e;
+      border: 1px solid rgba(10, 132, 255, 0.55);
+      color: #0a84ff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-size: 0.82rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .suggest-chip:hover {
+      background: rgba(10, 132, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .chat-composer {
+      padding: 8px 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #000000;
+    }
+
+    .ios-plus-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #2c2c2e;
+      color: #ebebf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .ios-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 3px 4px 3px 14px;
+      background: #000000;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .chat-input::placeholder {
+      color: rgba(235, 235, 245, 0.36);
+    }
+
+    .chat-input:disabled {
+      opacity: 0.45;
+    }
+
+    .chat-send-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #0a84ff;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .chat-send-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    .chat-send-btn:not(:disabled):hover {
+      transform: scale(1.06);
+    }
+
+    body.intro-locked {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="intro-locked">
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       INTERACTIVE FULL-SCREEN iMESSAGE INTRO -> MORPHS INTO MAIN SITE
+       ========================================================================= -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-label="iMessage from Mubarak">
+    <div class="chat-shell open visible" id="chatShell" aria-live="polite">
+      <div class="ios-status-bar">
+        <span id="iosStatusTime">00:00</span>
+        <div class="ios-status-icons" aria-hidden="true">
+          <span class="ios-signal">
+            <span style="height:4px;"></span>
+            <span style="height:6px;"></span>
+            <span style="height:8px;"></span>
+            <span style="height:10px;"></span>
+          </span>
+          <span style="font-size:0.62rem; font-weight:600;">5G</span>
+          <span class="ios-battery"><span class="ios-battery-fill"></span></span>
+        </div>
+      </div>
+
+      <div class="chat-header">
+        <div class="ios-back" aria-hidden="true">‹</div>
+        <div class="ios-contact-center">
+          <div class="notif-avatar">M</div>
+          <div class="chat-contact-name">Mubarak <span style="color:rgba(255,255,255,0.45); font-size:0.65rem;">›</span></div>
+          <div class="chat-contact-status" id="chatStatus">iMessage</div>
+        </div>
+        <div class="ios-facetime" aria-hidden="true">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="1" y="2" width="12.5" height="10" rx="2.5"></rect>
+            <path d="M13.5 5.5L18.5 2.5V11.5L13.5 8.5V5.5Z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="ios-timestamp">iMessage · Today</div>
+      </div>
+      <div class="chat-suggestions" id="chatSuggestions"></div>
+
+      <form class="chat-composer" id="chatForm" autocomplete="off">
+        <div class="ios-plus-btn" aria-hidden="true">+</div>
+        <div class="ios-input-wrap">
+          <input
+            type="text"
+            class="chat-input"
+            id="chatInput"
+            placeholder="iMessage"
+            disabled
+          />
+          <button type="submit" class="chat-send-btn" id="chatSendBtn" disabled aria-label="Send message">↑</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PERSISTENT NATIVE AUDIO MINI-PLAYER DOCK (UNINTERRUPTED PLAYBACK)
+       ========================================================================= -->
+  <aside class="player-dock" id="playerDock" aria-label="Persistent soundtrack player">
+    <div class="dock-header">
+      <div class="dock-meta" id="dockMeta" role="button" tabindex="0" aria-label="Expand or collapse soundtrack player">
+        <div class="dock-disc" id="dockDisc"></div>
+        <div class="dock-titles">
+          <span class="mono dock-kicker" id="dockKicker">Now Spinning · Jhené Aiko</span>
+          <span class="dock-track" id="dockTrackName">Select an album above</span>
+        </div>
+      </div>
+      <div class="dock-actions">
+        <button class="dock-btn" id="dockPlayBtn" aria-label="Play or pause">Play</button>
+        <button class="dock-btn" id="dockToggleBtn" aria-expanded="false">Open</button>
+      </div>
+    </div>
+
+    <div class="dock-body" id="dockBody">
+      <div class="dock-swap-row" role="group" aria-label="Quick swap track">
+        <button class="dock-swap-btn active" data-src="Jhené Aiko - While We're Young (Lyrics).mp3" data-name="While We're Young">Young</button>
+        <button class="dock-swap-btn" data-src="Jhené Aiko - 2 seconds (Audio).mp3" data-name="2 Seconds">2 Secs</button>
+        <button class="dock-swap-btn" data-src="Jhené Aiko - living room flow (Audio).mp3" data-name="living room flow">Living Room</button>
+      </div>
+      <div class="audio-controls-row">
+        <button class="play-pause-btn" id="playPauseBtn" aria-label="Play or pause audio">▶</button>
+        <div class="audio-progress-wrap">
+          <input type="range" class="audio-seek" id="audioSeek" min="0" max="100" value="0" aria-label="Seek track" />
+          <div class="audio-time-row">
+            <span id="audioCur">0:00</span>
+            <span id="audioDur">0:00</span>
+          </div>
+        </div>
+      </div>
+      <!-- Place your 3 attached audio files in the same folder as index.html -->
+      <audio id="bgAudio" preload="metadata" loop src="Jhené Aiko - While We're Young (Lyrics).mp3"></audio>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       SCROLL-SCRUBBED CINEMATIC RUNWAY (1200vh)
+       ========================================================================= -->
+  <nav class="hud-top" aria-label="Chapter navigation">
+    <div class="chapter-pill">
+      <span class="chapter-dot"></span>
+      <span class="mono" id="chapterLabel">00 · Cover</span>
+    </div>
+
+    <div class="top-controls">
+      <button class="icon-btn mono" id="soundToggle" aria-label="Toggle ambient chimes and vinyl crackle">
+        <span id="soundLabel">Sound Off</span>
+      </button>
+      <button class="icon-btn spinning" id="playerBtn" aria-label="Open soundtrack player">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="12" cy="12" r="9.5" />
+          <circle cx="12" cy="12" r="2.6" />
+          <path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5" stroke-opacity="0.55" />
+        </svg>
+        <span class="mono" style="display:none;" id="nowTrackBtn">Vinyl</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="progress-rail" aria-hidden="true">
+    <span class="mono rail-pct" id="railPct">00%</span>
+    <div class="rail-track">
+      <div class="rail-fill" id="railFill"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SCROLL-SCRUBBED CINEMATIC RUNWAY (1200vh)
+       ========================================================================= -->
+  <main class="scroll-track" id="scrollTrack">
+    <div class="stage-sticky">
+      <!-- Single 60fps Morphing HTML5 Canvas -->
+      <canvas id="cineCanvas"></canvas>
+
+      <!-- SCENE 0: COVER & FLOATING ALBUM TURNTABLE (0.00 -> 0.14) -->
+      <section class="scene-layer interactive" id="sceneCover">
+        <div class="cover-content">
+          <p class="mono cover-meta">33.9249° S, 18.4241° E · Cape Town · 28 December</p>
+          <h1 class="serif cover-title">What Siyamthanda Means To Me</h1>
+          <p class="cover-sub">For Siyamthanda — pick an album sleeve to drop it onto the turntable.</p>
+
+          <div class="turntable-stage">
+            <div class="floating-sleeves" id="floatingSleeves" role="group" aria-label="Choose soundtrack sleeve">
+              <button class="album-sleeve" data-idx="0" data-src="Jhené Aiko - While We're Young (Lyrics).mp3" data-name="While We're Young" data-tint="linear-gradient(circle, #e2ca95 0 12%, #8a6427 13% 30%, #141519 31% 100%)">
+                <span class="sleeve-peek"></span>
+                <span class="mono">Side A · 01</span>
+                <span class="sleeve-title">While We're Young</span>
+              </button>
+              <button class="album-sleeve" data-idx="1" data-src="Jhené Aiko - living room flow (Audio).mp3" data-name="living room flow" data-tint="linear-gradient(circle, #e2ca95 0 12%, #8c3a4c 13% 30%, #141519 31% 100%)">
+                <span class="sleeve-peek"></span>
+                <span class="mono">Side A · 02</span>
+                <span class="sleeve-title">living room flow</span>
+              </button>
+              <button class="album-sleeve" data-idx="2" data-src="Jhené Aiko - 2 seconds (Audio).mp3" data-name="2 Seconds" data-tint="linear-gradient(circle, #e2ca95 0 12%, #2f5b87 13% 30%, #141519 31% 100%)">
+                <span class="sleeve-peek"></span>
+                <span class="mono">Side B · 01</span>
+                <span class="sleeve-title">2 Seconds</span>
+              </button>
+            </div>
+
+            <div class="platter-wrap" id="platterWrap">
+              <div class="platter-strobe" aria-hidden="true"></div>
+              <div class="platter-ripple" aria-hidden="true"></div>
+              <div class="turntable-disc" id="turntableDisc">
+                <span class="platter-spindle"></span>
+              </div>
+              <div class="platter-led" aria-hidden="true"></div>
+              <div class="tonearm" aria-hidden="true"></div>
+            </div>
+
+            <p class="mono now-spinning-prompt" id="nowSpinningPrompt">Tap a sleeve to drop the record</p>
+          </div>
+
+          <div class="scroll-hint mono">
+            <span id="scrollHintText">Scroll to begin</span>
+            <span class="scroll-hint-line"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 1: JAMMIE ROUTE (0.14 -> 0.34) -->
+      <section class="scene-layer route-overlay" id="sceneRoute">
+        <div class="route-card">
+          <span class="mono" id="routeStopTag">Stop 01 · Boarding · Upper Campus</span>
+          <h2 id="routeStopTitle">Upper Campus</h2>
+          <p id="routeStopCopy">The late afternoon light fading across campus as the Jammie pulled away down the hill.</p>
+        </div>
+      </section>
+
+      <!-- SCENE 2: VANILLA ICED LATTE (0.34 -> 0.50) -->
+      <section class="scene-layer latte-overlay" id="sceneLatte">
+        <div class="receipt-panel">
+          <div class="receipt-head mono">
+            <span>Log · Her Usual</span>
+            <span>28 Dec</span>
+          </div>
+          <div class="receipt-line" id="rl1">01 × VANILLA ICED LATTE</div>
+          <div class="receipt-line" id="rl2">PREFERENCE: EXTRA ICE · COLD MILK</div>
+          <div class="receipt-line" id="rl3">COMPANY: EASY · UNRUSHED · FAMILIAR</div>
+          <p class="receipt-quote">
+            “Enjoy life, have fun, be happy, and remember to look fabulous while you’re doing it.”
+            <span class="mono" style="display:block; margin-top:10px; font-size:0.56rem; color:var(--ink-muted);">— Kim Kardashian</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 3: CHURCH CHOIR (0.50 -> 0.66) -->
+      <section class="scene-layer choir-overlay" id="sceneChoir">
+        <div>
+          <p class="mono" style="color:var(--brass-light); margin-bottom:10px;">III · Resonance</p>
+          <h2 class="serif choir-title">A room sounds warmer when you sing.</h2>
+        </div>
+
+        <div>
+          <div class="note-strip" role="group" aria-label="Interactive pentatonic choir notes">
+            <button class="choir-note-btn" data-n="0" aria-label="Note 1">♪</button>
+            <button class="choir-note-btn" data-n="1" aria-label="Note 2">♪</button>
+            <button class="choir-note-btn" data-n="2" aria-label="Note 3">♪</button>
+            <button class="choir-note-btn" data-n="3" aria-label="Note 4">♪</button>
+            <button class="choir-note-btn" data-n="4" aria-label="Note 5">♪</button>
+          </div>
+          <p class="choir-line-out" id="choirLineOut" style="margin-top:20px;">
+            Your voice has a way of settling the room.
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 4: OPEN WATER — FUTURE SAILOR (0.66 -> 0.84) -->
+      <section class="scene-layer ocean-overlay" id="sceneOcean">
+        <div>
+          <p class="mono" style="color:var(--brass-light); margin-bottom:10px;">IV · Open Water · Future Sailor</p>
+          <h2 class="serif" style="font-size:clamp(2.1rem,4.6vw,3.6rem);">Built for bigger horizons.</h2>
+
+          <div class="ocean-headings" role="group" aria-label="Compass headings">
+            <button class="heading-card active" data-dir="N">
+              <span class="mono">000° · N</span>
+              <span class="serif" style="font-size:1.2rem;">North</span>
+            </button>
+            <button class="heading-card" data-dir="E">
+              <span class="mono">090° · E</span>
+              <span class="serif" style="font-size:1.2rem;">East</span>
+            </button>
+            <button class="heading-card" data-dir="S">
+              <span class="mono">180° · S</span>
+              <span class="serif" style="font-size:1.2rem;">South</span>
+            </button>
+            <button class="heading-card" data-dir="W">
+              <span class="mono">270° · W</span>
+              <span class="serif" style="font-size:1.2rem;">West</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ocean-caption">
+          <p id="oceanCaption">Follow your own north. Your focus and ambition speak for themselves.</p>
+        </div>
+      </section>
+
+      <!-- SCENE 5: FINALE — 7-PETAL PEELING VELVET ROSE (0.84 -> 1.00) -->
+      <section class="scene-layer rose-overlay" id="sceneRose">
+        <p class="mono" style="color:var(--brass-light); margin-bottom:6px;" id="petalStatus">Finale · 7 Petals Remaining</p>
+        <h2 class="serif" style="font-size:clamp(2.2rem,5vw,4rem); margin-bottom:4px;">Happy Birthday, Siyamthanda.</h2>
+        <p class="mono" style="color:var(--ink-muted); font-size:0.62rem;">Tap the rose to peel back each petal · tilt your device</p>
+
+        <div class="rose-stage" id="roseStage" role="button" tabindex="0" aria-label="Tap to peel a rose petal">
+          <div class="rose-core"></div>
+          <!-- Detailed outer & inner velvet petals -->
+          <div class="petal" style="background:radial-gradient(circle at 35% 25%, #e8adb0, #9e3e55 58%, #4d1724); transform:rotate(0deg) translateY(-32px);"></div>
+          <div class="petal" style="background:radial-gradient(circle at 60% 25%, #d98d96, #7d2a3d 62%, #3b101b); transform:rotate(51.4deg) translateY(-32px);"></div>
+          <div class="petal" style="background:radial-gradient(circle at 35% 25%, #e8adb0, #8a3248 60%, #42131f); transform:rotate(102.8deg) translateY(-32px);"></div>
+          <div class="petal" style="background:radial-gradient(circle at 65% 25%, #cf7f8a, #6c2233 62%, #340d17); transform:rotate(154.2deg) translateY(-32px);"></div>
+          <div class="petal" style="background:radial-gradient(circle at 35% 25%, #e8adb0, #9e3e55 58%, #4d1724); transform:rotate(205.6deg) translateY(-32px);"></div>
+          <div class="petal" style="background:radial-gradient(circle at 60% 25%, #d98d96, #7d2a3d 62%, #3b101b); transform:rotate(257deg) translateY(-32px);"></div>
+          <div class="petal" style="background:radial-gradient(circle at 35% 25%, #e8adb0, #8a3248 60%, #42131f); transform:rotate(308.4deg) translateY(-32px);"></div>
+          <!-- Inner decorative bud petals -->
+          <div class="petal inner" style="background:radial-gradient(circle at 40% 30%, #f2c2c4, #b54c64 65%, #5e1d2d); transform:rotate(26deg) translateY(-16px);"></div>
+          <div class="petal inner" style="background:radial-gradient(circle at 50% 30%, #eab2b6, #9d384f 68%, #4f1725); transform:rotate(146deg) translateY(-16px);"></div>
+          <div class="petal inner" style="background:radial-gradient(circle at 40% 30%, #f2c2c4, #b54c64 65%, #5e1d2d); transform:rotate(266deg) translateY(-16px);"></div>
+        </div>
+
+        <div class="letter-ribbon" id="letterRibbon" aria-live="polite"></div>
+
+        <div class="signoff" id="signoff">
+          <p>— Mubarak</p>
+          <button class="replay-btn" id="replayBtn">Scroll back to top</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="petal-physics-layer" id="petalPhysicsLayer" aria-hidden="true"></div>
+
+  <script>
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const range = (p, start, end) => clamp((p - start) / (end - start));
+    const smoothstep = (t) => t * t * (3 - 2 * t);
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* =========================================================================
+       2. WEB AUDIO API (GENTLE CHIMES + OPTIONAL VINYL CRACKLE)
+       ========================================================================= */
+    let audioCtx = null;
+    let soundEnabled = false;
+    let crackleNode = null;
+    let crackleGain = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playChime(freq, duration = 1.6, vol = 0.09) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        const osc = audioCtx.createOscillator();
+        const over = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        const now = audioCtx.currentTime;
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        over.type = "triangle";
+        over.frequency.setValueAtTime(freq * 2, now);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(g);
+        over.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now);
+        over.start(now);
+        osc.stop(now + duration);
+        over.stop(now + duration);
+      } catch (e) {}
+    }
+
+    function toggleCrackle(on) {
+      try {
+        if (on) {
+          ensureAudio();
+          if (!crackleNode) {
+            const len = audioCtx.sampleRate * 2;
+            const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = Math.random() > 0.996 ? (Math.random() * 2 - 1) * 0.35 : (Math.random() * 2 - 1) * 0.012;
+            }
+            crackleNode = audioCtx.createBufferSource();
+            crackleNode.buffer = buf;
+            crackleNode.loop = true;
+            crackleGain = audioCtx.createGain();
+            crackleGain.gain.value = 0.08;
+            crackleNode.connect(crackleGain).connect(audioCtx.destination);
+            crackleNode.start();
+          } else {
+            crackleGain.gain.setTargetAtTime(0.08, audioCtx.currentTime, 0.2);
+          }
+        } else if (crackleGain) {
+          crackleGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+        }
+      } catch (e) {}
+    }
+
+    const soundToggle = document.getElementById("soundToggle");
+    const soundLabel = document.getElementById("soundLabel");
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundLabel.textContent = soundEnabled ? "Sound On" : "Sound Off";
+      toggleCrackle(soundEnabled);
+      if (soundEnabled) playChime(523.25, 1.1, 0.08);
+    });
+
+    /* =========================================================================
+       4. CHOIR & OCEAN INTERACTIVE COPY
+       ========================================================================= */
+    const choirLines = [
+      "Your voice has a way of settling the room.",
+      "Your laugh is easily the best sound in it.",
+      "You carry kindness effortlessly, even when no one is looking.",
+      "You turn ordinary afternoons into moments worth keeping.",
+      "It is genuinely rare to meet someone this steady and bright."
+    ];
+    const choirFreqs = [392.0, 440.0, 523.25, 587.33, 659.25];
+    const choirChords = [
+      [392.0, 493.88, 587.33],   // G major
+      [440.0, 523.25, 659.25],   // A minor 7 color
+      [523.25, 659.25, 783.99],  // C major
+      [587.33, 659.25, 880.0],   // D sus2
+      [659.25, 783.99, 987.77]   // E minor
+    ];
+    const choirLineOut = document.getElementById("choirLineOut");
+    const choirBtns = document.querySelectorAll(".choir-note-btn");
+
+    // Rich, warm sanctuary chord chime that plays even if ambient crackle is off
+    function playChoirChord(idx) {
+      try {
+        ensureAudio();
+        const freqs = choirChords[idx] || [choirFreqs[idx]];
+        const now = audioCtx.currentTime;
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const harm = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now);
+          harm.type = "triangle";
+          harm.frequency.setValueAtTime(f * 2, now);
+
+          const start = now + i * 0.045;
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(0.065 / freqs.length + 0.025, start + 0.06);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + 2.4);
+
+          osc.connect(g);
+          harm.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(start);
+          harm.start(start);
+          osc.stop(start + 2.5);
+          harm.stop(start + 2.5);
+        });
+      } catch (e) {}
+    }
+
+    choirBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.n);
+        choirBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        choirLineOut.textContent = choirLines[idx];
+        activeChoirAuto = idx;
+        playChoirChord(idx);
+      });
+    });
+
+    /* =========================================================================
+       4B. FINALE — 7-PETAL PEELING VELVET ROSE
+       ========================================================================= */
+    const roseStage = document.getElementById("roseStage");
+    const petals = Array.from(document.querySelectorAll(".petal"));
+    const petalStatus = document.getElementById("petalStatus");
+    const letterRibbon = document.getElementById("letterRibbon");
+    const signoff = document.getElementById("signoff");
+    const replayBtn = document.getElementById("replayBtn");
+
+    const letterLines = [
+      "I didn’t expect a simple shuttle ride to change the pace of my whole life, yet somehow meeting you made everything feel quieter and more intentional.",
+      "Somewhere between Upper Campus and Avenue Road, you stopped being someone I was just getting to know and became the person I always hoped to see.",
+      "There’s a rare steadiness to the way you move through the world—you don’t try to fill every silence, you just make it feel safe to be in.",
+      "Even when you joke about not caring, Siyamthanda, I see all the hard work you quietly pour into your craft and into the people around you.",
+      "Your voice and your laugh have a way of pulling me straight out of my own head and reminding me to actually be present.",
+      "I’m really glad that out of all the timing and turns life has, we ended up crossing paths like this.",
+      "Happy birthday, Siyamthanda. I hope this year gives you back even a fraction of the warmth and clarity you bring into the lives around you."
+    ];
+
+    const petalPhysicsLayer = document.getElementById("petalPhysicsLayer");
+    const peelablePetals = Array.from(document.querySelectorAll(".petal:not(.inner)"));
+    const innerPetals = Array.from(document.querySelectorAll(".petal.inner"));
+    const fallingPetals = [];
+
+    let gyroX = 0; // -1 (left) to 1 (right)
+    let gyroY = 0; // optional subtle vertical shift
+    let gyroRequested = false;
+
+    function requestGyroPermission() {
+      if (gyroRequested) return;
+      gyroRequested = true;
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        DeviceOrientationEvent.requestPermission()
+          .then((res) => {
+            if (res === "granted") {
+              window.addEventListener("deviceorientation", onDeviceTilt, { passive: true });
+            }
+          })
+          .catch(() => {});
+      } else if ("DeviceOrientationEvent" in window) {
+        window.addEventListener("deviceorientation", onDeviceTilt, { passive: true });
+      }
+    }
+
+    function onDeviceTilt(e) {
+      if (e.gamma !== null) {
+        gyroX = clamp(e.gamma / 30, -1, 1);
+      }
+      if (e.beta !== null) {
+        gyroY = clamp((e.beta - 45) / 45, -0.5, 0.5);
+      }
+    }
+
+    // Smooth desktop mouse-tilt fallback so it feels alive everywhere
+    window.addEventListener("mousemove", (e) => {
+      if (typeof e.clientX === "number" && !("ontouchstart" in window)) {
+        gyroX = clamp((e.clientX / Math.max(1, window.innerWidth) - 0.5) * 1.4, -1, 1);
+      }
+    }, { passive: true });
+
+    function spawnFallingPetal(sourcePetal) {
+      const rect = sourcePetal.getBoundingClientRect();
+      const el = document.createElement("div");
+      el.className = "falling-petal";
+      el.style.background = sourcePetal.style.background;
+      petalPhysicsLayer.appendChild(el);
+
+      fallingPetals.push({
+        el,
+        x: rect.left + rect.width * 0.5 - 17,
+        y: rect.top + rect.height * 0.5 - 22,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: 0.9 + Math.random() * 1.1,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 2.2,
+        swayPhase: Math.random() * Math.PI * 2,
+        settled: false,
+        floorOffset: Math.random() * 18
+      });
+    }
+
+    function stepFallingPetals() {
+      const floorY = window.innerHeight - 36;
+      for (let i = 0; i < fallingPetals.length; i++) {
+        const pt = fallingPetals[i];
+        const targetFloor = floorY - pt.floorOffset;
+
+        if (!pt.settled) {
+          pt.swayPhase += 0.04;
+          pt.vx += gyroX * 0.22 + Math.sin(pt.swayPhase) * 0.08;
+          pt.vx *= 0.94;
+          pt.vy = Math.min(pt.vy + 0.045, 3.1);
+
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.rot += pt.vrot + pt.vx * 1.6;
+
+          if (pt.y >= targetFloor) {
+            pt.y = targetFloor;
+            pt.settled = true;
+            pt.vx = 0;
+            pt.vy = 0;
+          }
+        } else {
+          // Settled petals still gently slide with gyroscope/tilt along the bottom
+          pt.vx += gyroX * 0.14;
+          pt.vx *= 0.88;
+          pt.x += pt.vx;
+          pt.rot += pt.vx * 0.8;
+          pt.y = targetFloor;
+        }
+
+        // Keep within horizontal screen bounds
+        if (pt.x < 4) { pt.x = 4; pt.vx *= -0.35; }
+        if (pt.x > window.innerWidth - 38) { pt.x = window.innerWidth - 38; pt.vx *= -0.35; }
+
+        pt.el.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) rotate(${pt.rot.toFixed(1)}deg)`;
+      }
+      requestAnimationFrame(stepFallingPetals);
+    }
+    requestAnimationFrame(stepFallingPetals);
+
+    const petalChimes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+    let peeled = 0;
+
+    function peelNextPetal() {
+      requestGyroPermission();
+      if (peeled >= peelablePetals.length) return;
+      const petal = peelablePetals[peeled];
+
+      spawnFallingPetal(petal);
+      petal.classList.add("peeled");
+
+      playChime(petalChimes[peeled], 1.8, 0.1);
+
+      const line = document.createElement("p");
+      line.className = "letter-line";
+      line.textContent = letterLines[peeled];
+      letterRibbon.appendChild(line);
+      requestAnimationFrame(() => line.classList.add("shown"));
+      letterRibbon.scrollTop = letterRibbon.scrollHeight;
+
+      peeled += 1;
+      const remaining = peelablePetals.length - peeled;
+      petalStatus.textContent =
+        remaining > 0
+          ? `Finale · ${remaining} Petal${remaining === 1 ? "" : "s"} Remaining`
+          : "Finale · Bloomed";
+
+      if (remaining === 0) {
+        innerPetals.forEach((ip) => {
+          spawnFallingPetal(ip);
+          ip.classList.add("peeled");
+        });
+        roseStage.classList.add("bloomed");
+        setTimeout(() => signoff.classList.add("shown"), 450);
+      }
+    }
+
+    roseStage.addEventListener("click", peelNextPetal);
+    roseStage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        peelNextPetal();
+      }
+    });
+
+    /* =========================================================================
+       5. NATIVE AUDIO PLAYER & FLOATING ALBUM SLEEVE TURNTABLE
+       ========================================================================= */
+    const playerDock = document.getElementById("playerDock");
+    const dockMeta = document.getElementById("dockMeta");
+    const dockDisc = document.getElementById("dockDisc");
+    const dockTrackName = document.getElementById("dockTrackName");
+    const dockPlayBtn = document.getElementById("dockPlayBtn");
+    const dockToggleBtn = document.getElementById("dockToggleBtn");
+    const dockSwapBtns = document.querySelectorAll(".dock-swap-btn");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const audioSeek = document.getElementById("audioSeek");
+    const audioCur = document.getElementById("audioCur");
+    const audioDur = document.getElementById("audioDur");
+    const bgAudio = document.getElementById("bgAudio");
+    const playerBtn = document.getElementById("playerBtn");
+
+    const albumSleeves = document.querySelectorAll(".album-sleeve");
+    const platterWrap = document.getElementById("platterWrap");
+    const turntableDisc = document.getElementById("turntableDisc");
+    const nowSpinningPrompt = document.getElementById("nowSpinningPrompt");
+    const scrollHintText = document.getElementById("scrollHintText");
+
+    let activeTrackSrc = bgAudio.getAttribute("src") || "Jhené Aiko - While We're Young (Lyrics).mp3";
+    let recordLoaded = false;
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    bgAudio.addEventListener("loadedmetadata", () => {
+      audioDur.textContent = fmtTime(bgAudio.duration);
+    });
+
+    bgAudio.addEventListener("timeupdate", () => {
+      if (bgAudio.duration) {
+        audioSeek.value = String((bgAudio.currentTime / bgAudio.duration) * 100);
+        audioCur.textContent = fmtTime(bgAudio.currentTime);
+        audioDur.textContent = fmtTime(bgAudio.duration);
+      }
+    });
+
+    bgAudio.addEventListener("play", () => {
+      dockPlayBtn.textContent = "Pause";
+      playPauseBtn.textContent = "❚❚";
+      dockDisc.classList.add("spinning");
+      platterWrap.classList.add("loaded", "spinning");
+    });
+
+    bgAudio.addEventListener("pause", () => {
+      dockPlayBtn.textContent = "Play";
+      playPauseBtn.textContent = "▶";
+      dockDisc.classList.remove("spinning");
+      platterWrap.classList.remove("spinning");
+    });
+
+    // Open Water interactive compass headings
+    const headingCards = document.querySelectorAll(".heading-card");
+    const oceanCaption = document.getElementById("oceanCaption");
+    const oceanMessages = {
+      N: "Follow your own north. Your focus and ambition speak for themselves.",
+      E: "May every new morning bring calm water and good wind.",
+      S: "You carry your roots and warmth with you wherever you go.",
+      W: "Even when the day fades, you somehow make the horizon look softer."
+    };
+
+    headingCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const dir = card.dataset.dir;
+        headingCards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        oceanCaption.textContent = oceanMessages[dir];
+        playChime(329.63, 1.4, 0.08);
+      });
+    });
+
+    audioSeek.addEventListener("input", () => {
+      if (bgAudio.duration) {
+        bgAudio.currentTime = (Number(audioSeek.value) / 100) * bgAudio.duration;
+      }
+    });
+
+    function toggleAudioPlay() {
+      if (bgAudio.paused) {
+        bgAudio.play().catch(() => {});
+      } else {
+        bgAudio.pause();
+      }
+    }
+
+    dockPlayBtn.addEventListener("click", toggleAudioPlay);
+    playPauseBtn.addEventListener("click", toggleAudioPlay);
+
+    function setDockOpen(open) {
+      playerDock.classList.toggle("open", open);
+      dockToggleBtn.textContent = open ? "Hide" : "Open";
+      dockToggleBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    function loadTrack(src, name, tintGradient = null, fromSleeve = false) {
+      const sameTrack = src === activeTrackSrc && recordLoaded;
+      activeTrackSrc = src;
+      recordLoaded = true;
+
+      dockTrackName.textContent = name;
+
+      if (tintGradient) {
+        turntableDisc.style.background = `repeating-radial-gradient(circle, rgba(255,255,255,0.03) 0 1px, transparent 1px 4px), radial-gradient(${tintGradient.replace("linear-gradient(", "")}`;
+      }
+
+      dockSwapBtns.forEach((b) => b.classList.toggle("active", b.dataset.src === src));
+
+      if (!sameTrack) {
+        bgAudio.src = src;
+        bgAudio.load();
+      }
+
+      bgAudio.play().catch(() => {});
+
+      if (fromSleeve) {
+        platterWrap.classList.add("loaded");
+        setTimeout(() => {
+          platterWrap.classList.add("spinning");
+          playChime(392, 1.3, 0.08);
+          setTimeout(() => playChime(523.25, 1.5, 0.07), 160);
+          nowSpinningPrompt.textContent = `Now spinning — ${name}`;
+          scrollHintText.textContent = "Now spinning — scroll slowly to begin";
+          setDockOpen(true);
+        }, 420);
+      }
+    }
+
+    albumSleeves.forEach((sleeve) => {
+      sleeve.addEventListener("click", () => {
+        const chosenSrc = sleeve.dataset.src;
+        const chosenName = sleeve.dataset.name;
+        const chosenTint = sleeve.dataset.tint;
+
+        albumSleeves.forEach((s) => {
+          s.classList.remove("dropping", "dimmed");
+          if (s === sleeve) s.classList.add("dropping");
+          else s.classList.add("dimmed");
+        });
+
+        // Calculate exact arc from the tapped sleeve to the turntable platter
+        const sRect = sleeve.getBoundingClientRect();
+        const pRect = turntableDisc.getBoundingClientRect();
+
+        const startX = sRect.left + sRect.width * 0.65;
+        const startY = sRect.top + sRect.height * 0.5;
+        const endX = pRect.left + pRect.width * 0.5;
+        const endY = pRect.top + pRect.height * 0.5;
+
+        const size = pRect.width;
+        const flyer = document.createElement("div");
+        flyer.className = "flying-vinyl";
+        flyer.style.width = `${size}px`;
+        flyer.style.height = `${size}px`;
+        flyer.style.left = `${startX - size / 2}px`;
+        flyer.style.top = `${startY - size / 2}px`;
+        if (chosenTint) {
+          flyer.style.background = `repeating-radial-gradient(circle, rgba(255,255,255,0.035) 0 1px, transparent 1px 4px), radial-gradient(${chosenTint.replace("linear-gradient(", "")}`;
+        }
+        document.body.appendChild(flyer);
+
+        const dx = endX - startX;
+        const dy = endY - startY;
+
+        // Smooth physical arc: slide out of sleeve -> lift slightly -> spin & drop onto spindle
+        const anim = flyer.animate([
+          { transform: "translate3d(0px, 0px, 0) scale(0.55) rotate(0deg)", opacity: 0.9 },
+          { transform: `translate3d(${dx * 0.35}px, ${Math.min(dy * 0.25, -42)}px, 0) scale(0.88) rotate(160deg)`, opacity: 1, offset: 0.42 },
+          { transform: `translate3d(${dx}px, ${dy - 14}px, 0) scale(1.06) rotate(320deg)`, opacity: 1, offset: 0.82 },
+          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(1) rotate(360deg)`, opacity: 1 }
+        ], {
+          duration: 780,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards"
+        });
+
+        playChime(293.66, 0.9, 0.07);
+        platterWrap.classList.remove("impact");
+
+        anim.onfinish = () => {
+          flyer.remove();
+          void platterWrap.offsetWidth; // trigger reflow for ripple animation
+          platterWrap.classList.add("impact");
+          loadTrack(chosenSrc, chosenName, chosenTint, true);
+        };
+      });
+    });
+
+    dockSwapBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        loadTrack(btn.dataset.src, btn.dataset.name, null, false);
+        nowSpinningPrompt.textContent = `Now spinning — ${btn.dataset.name}`;
+        playChime(440, 0.9, 0.06);
+      });
+    });
+
+    const toggleDock = () => setDockOpen(!playerDock.classList.contains("open"));
+    playerBtn.addEventListener("click", toggleDock);
+    dockToggleBtn.addEventListener("click", toggleDock);
+    dockMeta.addEventListener("click", toggleDock);
+    dockMeta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleDock();
+      }
+    });
+
+    replayBtn.addEventListener("click", () => {
+      peeled = 0;
+      petals.forEach((p) => p.classList.remove("peeled"));
+      petalPhysicsLayer.innerHTML = "";
+      fallingPetals.length = 0;
+      roseStage.classList.remove("bloomed");
+      letterRibbon.innerHTML = "";
+      signoff.classList.remove("shown");
+      petalStatus.textContent = "Finale · 7 Petals Remaining";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* =========================================================================
+       6. CANVAS SCROLL-SCRUBBED CINEMATIC ENGINE (60fps LERP)
+       ========================================================================= */
+    const canvas = document.getElementById("cineCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Pointer tracking for compass rose & parallax
+    let pointerX = W * 0.5;
+    let pointerY = H * 0.5;
+    window.addEventListener("mousemove", (e) => { pointerX = e.clientX; pointerY = e.clientY; });
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) { pointerX = e.touches[0].clientX; pointerY = e.touches[0].clientY; }
+    }, { passive: true });
+
+    // Ambient particles shared across Cover / Latte condensation / Choir notes / Stars
+    const particles = Array.from({ length: 72 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.8 + 0.5,
+      speed: Math.random() * 0.0006 + 0.0002,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    // Scroll DOM refs
+    const chapterLabel = document.getElementById("chapterLabel");
+    const railFill = document.getElementById("railFill");
+    const railPct = document.getElementById("railPct");
+
+    const sceneCover = document.getElementById("sceneCover");
+    const sceneRoute = document.getElementById("sceneRoute");
+    const sceneLatte = document.getElementById("sceneLatte");
+    const sceneChoir = document.getElementById("sceneChoir");
+    const sceneOcean = document.getElementById("sceneOcean");
+    const sceneRose = document.getElementById("sceneRose");
+
+    const routeStopTag = document.getElementById("routeStopTag");
+    const routeStopTitle = document.getElementById("routeStopTitle");
+    const routeStopCopy = document.getElementById("routeStopCopy");
+    const rl1 = document.getElementById("rl1");
+    const rl2 = document.getElementById("rl2");
+    const rl3 = document.getElementById("rl3");
+
+    let targetP = 0;
+    let p = 0; // Smoothed scroll progress (0 -> 1)
+    let time = 0;
+    let activeChoirAuto = -1;
+    let activeOceanAuto = -1;
+
+    function updateTargetProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      targetP = maxScroll > 0 ? clamp(window.scrollY / maxScroll) : 0;
+    }
+    window.addEventListener("scroll", updateTargetProgress, { passive: true });
+    updateTargetProgress();
+
+    function setLayerOpacity(el, op, interactive = false, yShift = 0) {
+      el.style.opacity = op.toFixed(3);
+      el.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0)`;
+      if (interactive && op > 0.35) {
+        el.classList.add("interactive");
+      } else {
+        el.classList.remove("interactive");
+      }
+    }
+
+    function drawBackground(prog) {
+      // Evolving twilight palette across the 6 chapters
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      if (prog < 0.34) {
+        bg.addColorStop(0, "#0b0d12");
+        bg.addColorStop(1, "#181512");
+      } else if (prog < 0.50) {
+        bg.addColorStop(0, "#14110f");
+        bg.addColorStop(1, "#261b14");
+      } else if (prog < 0.66) {
+        bg.addColorStop(0, "#0f1426");
+        bg.addColorStop(1, "#1b2038");
+      } else if (prog < 0.84) {
+        bg.addColorStop(0, "#070b14");
+        bg.addColorStop(1, "#0f1c2f");
+      } else {
+        bg.addColorStop(0, "#160e12");
+        bg.addColorStop(1, "#2a141c");
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawStarsAndMotes(prog) {
+      particles.forEach((pt) => {
+        const y = ((pt.y - time * pt.speed * 18) % 1 + 1) % 1;
+        const twinkle = 0.25 + 0.65 * Math.sin(time * 1.1 + pt.phase);
+        const isGold = prog > 0.34 && prog < 0.66;
+        ctx.fillStyle = isGold
+          ? `rgba(226, 202, 149, ${(twinkle * 0.48).toFixed(3)})`
+          : `rgba(246, 242, 233, ${(twinkle * 0.38).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(pt.x * W, y * H, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function drawCoverVinyl(alpha) {
+      if (alpha <= 0.01) return;
+      const cx = W * 0.5;
+      const cy = H * 0.5;
+      const radius = Math.min(W, H) * 0.38;
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.28;
+      ctx.translate(cx, cy);
+      ctx.rotate(time * 0.14);
+
+      for (let i = 0; i < 16; i++) {
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * (0.35 + i * 0.042), 0, Math.PI * 2);
+        ctx.strokeStyle = i % 3 === 0 ? "rgba(226,202,149,0.35)" : "rgba(246,242,233,0.12)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawRouteScene(routeT, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Multi-layer Cape Town parallax (Table Mountain & Devil's Peak)
+      const farPan = lerp(0, -W * 0.14, routeT);
+      ctx.beginPath();
+      ctx.moveTo(farPan - 40, H);
+      ctx.lineTo(farPan + W * 0.08, H * 0.46);
+      ctx.lineTo(farPan + W * 0.24, H * 0.36);
+      ctx.lineTo(farPan + W * 0.56, H * 0.36); // Table Mountain plateau
+      ctx.lineTo(farPan + W * 0.72, H * 0.24); // Devil's Peak
+      ctx.lineTo(farPan + W * 0.96, H * 0.52);
+      ctx.lineTo(W + 180, H);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(18, 22, 34, 0.58)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(226, 202, 149, 0.16)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Road geometry (gentle hillside sweep across viewport)
+      const roadBaseY = H * 0.66;
+      const roadH = Math.min(72, H * 0.1);
+      const getRoadY = (x) =>
+        roadBaseY + Math.sin((x / W) * Math.PI * 1.15 - 0.3) * (H * 0.045);
+
+      // Asphalt surface
+      ctx.beginPath();
+      ctx.moveTo(0, getRoadY(0) - roadH * 0.38);
+      for (let x = 0; x <= W; x += 24) {
+        ctx.lineTo(x, getRoadY(x) - roadH * 0.38);
+      }
+      ctx.lineTo(W, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      const roadGrad = ctx.createLinearGradient(0, roadBaseY - 40, 0, H);
+      roadGrad.addColorStop(0, "rgba(24, 24, 28, 0.95)");
+      roadGrad.addColorStop(1, "rgba(10, 11, 15, 1)");
+      ctx.fillStyle = roadGrad;
+      ctx.fill();
+
+      // Gold shoulder hairline
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 24) {
+        const y = getRoadY(x) - roadH * 0.38;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(226, 202, 149, 0.32)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Scrolling dashed center lane markings
+      const dashOffset = (routeT * 1800) % 64;
+      ctx.save();
+      ctx.strokeStyle = "rgba(246, 242, 233, 0.24)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([28, 36]);
+      ctx.lineDashOffset = dashOffset;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 24) {
+        const y = getRoadY(x) + 4;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Passing streetlamps casting warm pools of light
+      for (let i = 0; i < 6; i++) {
+        const lampX = (((i / 5) * (W + 220) - routeT * W * 1.4) % (W + 220) + (W + 220)) % (W + 220) - 110;
+        const lampBaseY = getRoadY(lampX) - roadH * 0.38;
+        ctx.strokeStyle = "rgba(246, 242, 233, 0.16)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(lampX, lampBaseY);
+        ctx.lineTo(lampX, lampBaseY - 78);
+        ctx.lineTo(lampX + 12, lampBaseY - 78);
+        ctx.stroke();
+
+        const glow = ctx.createRadialGradient(lampX + 12, lampBaseY - 78, 2, lampX + 12, lampBaseY - 40, 62);
+        glow.addColorStop(0, "rgba(226, 202, 149, 0.24)");
+        glow.addColorStop(1, "rgba(226, 202, 149, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(lampX + 12, lampBaseY - 72, 62, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Stop signposts along the route
+      const stops = [
+        { t: 0.1, label: "UPPER CAMPUS" },
+        { t: 0.5, label: "TUGWELL HALL" },
+        { t: 0.88, label: "AVENUE ROAD RES" }
+      ];
+      stops.forEach((st) => {
+        const sx = W * (0.14 + st.t * 0.72);
+        const sy = getRoadY(sx) - roadH * 0.38;
+        const lit = routeT >= st.t - 0.12;
+
+        ctx.strokeStyle = lit ? "rgba(226, 202, 149, 0.8)" : "rgba(246, 242, 233, 0.22)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, sy - 46);
+        ctx.stroke();
+
+        ctx.fillStyle = lit ? "#E2CA95" : "#1a1c22";
+        ctx.beginPath();
+        ctx.arc(sx, sy - 50, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "400 10px 'JetBrains Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.fillStyle = lit ? "#F6F2E9" : "rgba(246,242,233,0.4)";
+        ctx.fillText(st.label, sx, sy - 64);
+      });
+      ctx.textAlign = "left";
+
+      // Illustrated UCT Jammie Shuttle driven directly by scroll progress
+      const busW = Math.min(210, Math.max(142, W * 0.22));
+      const busH = busW * 0.44;
+      const busX = lerp(-busW * 0.2, W * 0.82, smoothstep(routeT));
+      const busY = getRoadY(busX) - busH * 0.86 + Math.sin(time * 9 + routeT * 28) * 1.4;
+      const slope = Math.atan2(getRoadY(busX + 12) - getRoadY(busX - 12), 24);
+
+      ctx.save();
+      ctx.translate(busX, busY);
+      ctx.rotate(slope * 0.55);
+
+      // Warm headlight beam sweeping forward
+      const beam = ctx.createLinearGradient(busW * 0.48, busH * 0.36, busW * 1.45, busH * 0.48);
+      beam.addColorStop(0, "rgba(246, 222, 168, 0.38)");
+      beam.addColorStop(1, "rgba(246, 222, 168, 0)");
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(busW * 0.48, busH * 0.28);
+      ctx.lineTo(busW * 1.5, busH * 0.08);
+      ctx.lineTo(busW * 1.5, busH * 0.78);
+      ctx.lineTo(busW * 0.48, busH * 0.44);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle exhaust motes trailing behind
+      for (let i = 0; i < 3; i++) {
+        const px = -busW * 0.54 - ((time * 40 + i * 24) % 52);
+        const py = busH * 0.36 + Math.sin(time * 4 + i) * 4;
+        ctx.fillStyle = `rgba(246, 242, 233, ${(0.18 - i * 0.05).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, 4 + i * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Main shuttle body (deep navy-blue Jammie palette)
+      ctx.fillStyle = "#1d5d9b";
+      ctx.strokeStyle = "rgba(246, 242, 233, 0.35)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(-busW * 0.5, -busH * 0.5, busW, busH * 0.86, [12, 16, 6, 6]);
+      ctx.fill();
+      ctx.stroke();
+
+      // Signature yellow Jammie stripe
+      ctx.fillStyle = "#E5B84B";
+      ctx.fillRect(-busW * 0.5, busH * 0.14, busW, busH * 0.11);
+
+      // Glowing interior windows
+      const winCount = 5;
+      const winW = (busW * 0.66) / winCount - 5;
+      for (let i = 0; i < winCount; i++) {
+        const wx = -busW * 0.44 + i * (winW + 5);
+        ctx.fillStyle = "rgba(246, 222, 168, 0.82)";
+        ctx.beginPath();
+        ctx.roundRect(wx, -busH * 0.36, winW, busH * 0.36, 4);
+        ctx.fill();
+      }
+
+      // Front windshield
+      ctx.fillStyle = "rgba(210, 230, 245, 0.78)";
+      ctx.beginPath();
+      ctx.roundRect(busW * 0.28, -busH * 0.38, busW * 0.18, busH * 0.44, [4, 10, 3, 3]);
+      ctx.fill();
+
+      // Headlight & tail light
+      ctx.fillStyle = "#FFF2C9";
+      ctx.beginPath();
+      ctx.arc(busW * 0.48, busH * 0.22, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#d94f5c";
+      ctx.fillRect(-busW * 0.5, busH * 0.16, 3, 9);
+
+      // Subtle route label on bus side
+      ctx.font = "500 9px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "rgba(246, 242, 233, 0.9)";
+      ctx.fillText("UCT JAMMIE", -busW * 0.44, busH * 0.08);
+
+      // Turning wheels synced with scroll progress
+      const wheelRot = routeT * Math.PI * 18;
+      [-busW * 0.29, busW * 0.27].forEach((wx) => {
+        ctx.save();
+        ctx.translate(wx, busH * 0.36);
+        ctx.rotate(wheelRot);
+        ctx.fillStyle = "#0e0f13";
+        ctx.beginPath();
+        ctx.arc(0, 0, busH * 0.17, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#d4d0c8";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, busH * 0.085, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-busH * 0.085, 0);
+        ctx.lineTo(busH * 0.085, 0);
+        ctx.moveTo(0, -busH * 0.085);
+        ctx.lineTo(0, busH * 0.085);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawLatteScene(latteT, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      const cx = W > 820 ? W * 0.66 : W * 0.5;
+      const cy = W > 820 ? H * 0.5 : H * 0.34;
+      const gw = Math.min(180, W * 0.42);
+      const gh = gw * 1.65;
+      const x = cx - gw / 2;
+      const y = cy - gh / 2;
+
+      // Glass clip shape
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, gw, gh, [8, 8, 28, 28]);
+      ctx.clip();
+
+      // Cold milk rising
+      const milkH = gh * smoothstep(clamp(latteT * 1.25)) * 0.78;
+      const milkGrad = ctx.createLinearGradient(0, y + gh - milkH, 0, y + gh);
+      milkGrad.addColorStop(0, "rgba(235, 220, 198, 0.92)");
+      milkGrad.addColorStop(1, "rgba(217, 185, 139, 0.95)");
+      ctx.fillStyle = milkGrad;
+      ctx.fillRect(x, y + gh - milkH, gw, milkH);
+
+      // Espresso blooming downward
+      const espT = smoothstep(range(latteT, 0.25, 0.85));
+      if (espT > 0) {
+        const espGrad = ctx.createLinearGradient(0, y + gh * 0.22, 0, y + gh * (0.22 + espT * 0.58));
+        espGrad.addColorStop(0, "rgba(59, 35, 20, 0.95)");
+        espGrad.addColorStop(0.65, "rgba(112, 72, 42, 0.55)");
+        espGrad.addColorStop(1, "rgba(235, 220, 198, 0)");
+        ctx.fillStyle = espGrad;
+        ctx.fillRect(x, y + gh * 0.22, gw, gh * espT * 0.58);
+      }
+
+      // Vanilla swirl ribbon
+      const vanT = smoothstep(range(latteT, 0.4, 1));
+      if (vanT > 0) {
+        ctx.beginPath();
+        for (let i = 0; i <= 24; i++) {
+          const u = i / 24;
+          const vx = cx + Math.sin(u * Math.PI * 3 + time * 1.2) * gw * 0.26 * vanT;
+          const vy = y + gh * (0.3 + u * 0.6);
+          if (i === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        }
+        ctx.strokeStyle = `rgba(246, 222, 168, ${(vanT * 0.5).toFixed(3)})`;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+
+      // Ice cubes descending & bobbing
+      const iceOffsets = [[-0.22, 0.3], [0.18, 0.38], [-0.04, 0.52]];
+      iceOffsets.forEach(([ox, oy], i) => {
+        const drop = smoothstep(range(latteT, i * 0.08, 0.45 + i * 0.08));
+        const ix = cx + ox * gw;
+        const iy = lerp(y - 40, y + gh * oy, drop) + Math.sin(time * 1.4 + i) * 3;
+        ctx.save();
+        ctx.translate(ix, iy);
+        ctx.rotate((i - 1) * 0.22);
+        ctx.fillStyle = "rgba(255,255,255,0.22)";
+        ctx.strokeStyle = "rgba(255,255,255,0.55)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(-20, -20, 40, 40, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      ctx.restore();
+
+      // Glass outline
+      ctx.beginPath();
+      ctx.roundRect(x, y, gw, gh, [8, 8, 28, 28]);
+      ctx.strokeStyle = "rgba(226, 202, 149, 0.45)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Specular glass highlight
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.fillRect(x + 14, y + 12, 8, gh - 44);
+
+      ctx.restore();
+    }
+
+    function drawChoirScene(choirT, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // 1. Subtle gothic / cathedral arched stained-glass windows in the background
+      const archCount = 3;
+      const archW = Math.min(180, W * 0.24);
+      const archH = H * 0.56;
+      const archTopY = H * 0.08;
+      for (let i = 0; i < archCount; i++) {
+        const ax = W * (0.22 + i * 0.28);
+        const isCenter = i === 1;
+        const w = isCenter ? archW * 1.18 : archW * 0.88;
+        const h = isCenter ? archH * 1.08 : archH * 0.94;
+        const top = isCenter ? archTopY - 12 : archTopY + 14;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(ax - w * 0.5, top + h);
+        ctx.lineTo(ax - w * 0.5, top + w * 0.55);
+        ctx.quadraticCurveTo(ax - w * 0.5, top, ax, top);
+        ctx.quadraticCurveTo(ax + w * 0.5, top, ax + w * 0.5, top + w * 0.55);
+        ctx.lineTo(ax + w * 0.5, top + h);
+        ctx.closePath();
+
+        // Warm stained-glass amber-to-indigo gradient
+        const gGrad = ctx.createLinearGradient(ax, top, ax, top + h);
+        gGrad.addColorStop(0, isCenter ? "rgba(226, 202, 149, 0.14)" : "rgba(182, 142, 92, 0.08)");
+        gGrad.addColorStop(0.55, "rgba(44, 52, 86, 0.16)");
+        gGrad.addColorStop(1, "rgba(15, 20, 38, 0.02)");
+        ctx.fillStyle = gGrad;
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(226, 202, 149, 0.18)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Delicate stained-glass lead mullion lines + rose window medallion
+        ctx.beginPath();
+        ctx.arc(ax, top + w * 0.42, w * 0.18, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(226, 202, 149, 0.16)";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(ax, top + w * 0.6);
+        ctx.lineTo(ax, top + h * 0.92);
+        ctx.strokeStyle = "rgba(226, 202, 149, 0.10)";
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Sweeping golden sanctuary light rays
+      for (let i = 0; i < 3; i++) {
+        const rx = W * (0.22 + i * 0.28) + Math.sin(time * 0.28 + i) * 28;
+        const rayGrad = ctx.createLinearGradient(rx, 0, rx + 70, H);
+        rayGrad.addColorStop(0, "rgba(226, 202, 149, 0.15)");
+        rayGrad.addColorStop(0.7, "rgba(226, 202, 149, 0.04)");
+        rayGrad.addColorStop(1, "rgba(226, 202, 149, 0)");
+        ctx.fillStyle = rayGrad;
+        ctx.beginPath();
+        ctx.moveTo(rx - 44, 0);
+        ctx.lineTo(rx + 64, 0);
+        ctx.lineTo(rx + 230, H);
+        ctx.lineTo(rx - 150, H);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 3. Soft Choir Riser Silhouette Arc & Minimalist Choral Figures
+      const riserBaseY = H * 0.84;
+      const singerCount = W < 640 ? 7 : 11;
+      for (let r = 0; r < 2; r++) {
+        const rowOffsetY = r * -26;
+        const rowSpan = Math.min(W * 0.72, 680) * (r === 0 ? 1 : 0.82);
+        const startX = (W - rowSpan) * 0.5;
+        const count = r === 0 ? singerCount : singerCount - 2;
+
+        // Curved riser platform hairline
+        ctx.beginPath();
+        ctx.ellipse(W * 0.5, riserBaseY + rowOffsetY + 28, rowSpan * 0.54, 18, 0, Math.PI, Math.PI * 2);
+        ctx.strokeStyle = `rgba(226, 202, 149, ${(r === 0 ? 0.16 : 0.1).toFixed(2)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        for (let s = 0; s < count; s++) {
+          const u = count > 1 ? s / (count - 1) : 0.5;
+          const sx = startX + u * rowSpan;
+          const arcY = riserBaseY + rowOffsetY - Math.sin(u * Math.PI) * 14;
+          const breathe = Math.sin(time * 1.4 + s * 0.7 + r) * 1.2;
+
+          // Subtle robe / shoulders
+          ctx.fillStyle = r === 0 ? "rgba(16, 20, 34, 0.86)" : "rgba(22, 27, 45, 0.65)";
+          ctx.beginPath();
+          ctx.moveTo(sx - 13, arcY + 34);
+          ctx.quadraticCurveTo(sx - 12, arcY + 2 + breathe, sx, arcY + breathe);
+          ctx.quadraticCurveTo(sx + 12, arcY + 2 + breathe, sx + 13, arcY + 34);
+          ctx.closePath();
+          ctx.fill();
+
+          // Subtle head silhouette with gentle rim-light
+          ctx.beginPath();
+          ctx.arc(sx, arcY - 9 + breathe, 6.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(226, 202, 149, 0.18)";
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        }
+      }
+
+      // 4. 5 Horizontal musical staves drawing across viewport
+      const staffTop = H * 0.43;
+      const gap = 22;
+      const drawW = Math.min(W * 0.88, 920) * smoothstep(clamp(choirT * 1.4));
+      for (let i = 0; i < 5; i++) {
+        const sy = staffTop + i * gap;
+        ctx.beginPath();
+        ctx.moveTo((W - drawW) * 0.5, sy);
+        ctx.lineTo((W + drawW) * 0.5, sy);
+        ctx.strokeStyle = "rgba(246, 242, 233, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Delicate treble clef silhouette at the left edge of the staff
+      if (drawW > 80) {
+        ctx.save();
+        ctx.font = "300 108px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillStyle = "rgba(226, 202, 149, 0.36)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("𝄞", (W - drawW) * 0.5 + 34, staffTop + gap * 2.05);
+        ctx.restore();
+      }
+
+      // 5. Glowing pentatonic note rings & harmonic waves along staff
+      const staffPositions = [1, 3, 0, 2, 1];
+      for (let i = 0; i < 5; i++) {
+        const nx = W * (0.2 + i * 0.15);
+        const ny = staffTop + staffPositions[i] * gap;
+        const isSelected = activeChoirAuto === i;
+        const lit = choirT > 0.15 + i * 0.14 || isSelected;
+
+        if (lit) {
+          const pulse = 1 + Math.sin(time * (isSelected ? 3.4 : 2) + i) * 0.22;
+          ctx.beginPath();
+          ctx.arc(nx, ny, (isSelected ? 22 : 14) * pulse, 0, Math.PI * 2);
+          ctx.strokeStyle = isSelected ? "rgba(226, 202, 149, 0.65)" : "rgba(226, 202, 149, 0.32)";
+          ctx.lineWidth = isSelected ? 1.5 : 1;
+          ctx.stroke();
+
+          if (isSelected) {
+            const outerWave = ((time * 24 + i * 10) % 44) + 14;
+            const waveAlpha = Math.max(0, 1 - outerWave / 58) * 0.45;
+            ctx.beginPath();
+            ctx.arc(nx, ny, outerWave, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(246, 222, 168, ${waveAlpha.toFixed(3)})`;
+            ctx.stroke();
+          }
+        }
+
+        // Note head & subtle stem
+        ctx.beginPath();
+        ctx.arc(nx, ny, isSelected ? 6.5 : 5, 0, Math.PI * 2);
+        ctx.fillStyle = lit ? "#E2CA95" : "rgba(246,242,233,0.35)";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(nx + 4.5, ny);
+        ctx.lineTo(nx + 4.5, ny - 28);
+        ctx.strokeStyle = lit ? "rgba(226, 202, 149, 0.75)" : "rgba(246,242,233,0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function drawOceanScene(oceanT, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      const horizon = H * 0.54;
+
+      // Cliff silhouette on the left for the lighthouse
+      const cliffX = W * 0.11;
+      ctx.fillStyle = "#090c14";
+      ctx.beginPath();
+      ctx.moveTo(0, horizon + 18);
+      ctx.lineTo(cliffX - 58, horizon + 8);
+      ctx.lineTo(cliffX - 24, horizon - 32);
+      ctx.lineTo(cliffX + 34, horizon - 34);
+      ctx.lineTo(cliffX + 76, horizon + 12);
+      ctx.lineTo(cliffX + 92, horizon + 26);
+      ctx.lineTo(0, horizon + 26);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lighthouse tower
+      const lhX = cliffX + 4;
+      const lhBaseY = horizon - 32;
+      const lhTopY = lhBaseY - 92;
+
+      // Sweeping lighthouse beam from the lantern room
+      const angle = -0.1 + Math.sin(time * 0.45) * 0.14;
+      ctx.save();
+      ctx.translate(lhX, lhTopY + 10);
+      ctx.rotate(angle);
+      const bGrad = ctx.createLinearGradient(0, 0, W * 0.68, 0);
+      bGrad.addColorStop(0, "rgba(246, 222, 168, 0.32)");
+      bGrad.addColorStop(1, "rgba(246, 222, 168, 0)");
+      ctx.fillStyle = bGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, -4);
+      ctx.lineTo(W * 0.68, -48);
+      ctx.lineTo(W * 0.68, 48);
+      ctx.lineTo(0, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Tower body (ivory with classic deep red band)
+      ctx.fillStyle = "#eae4d8";
+      ctx.beginPath();
+      ctx.moveTo(lhX - 15, lhBaseY);
+      ctx.lineTo(lhX - 9, lhTopY + 18);
+      ctx.lineTo(lhX + 9, lhTopY + 18);
+      ctx.lineTo(lhX + 15, lhBaseY);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#8a2d3c";
+      ctx.beginPath();
+      ctx.moveTo(lhX - 12.5, lhBaseY - 32);
+      ctx.lineTo(lhX - 10.5, lhBaseY - 58);
+      ctx.lineTo(lhX + 10.5, lhBaseY - 58);
+      ctx.lineTo(lhX + 12.5, lhBaseY - 32);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lantern room & cupola roof
+      ctx.fillStyle = "#262b36";
+      ctx.fillRect(lhX - 11, lhTopY + 16, 22, 3);
+      ctx.fillStyle = "#fff0c2";
+      ctx.fillRect(lhX - 7, lhTopY + 4, 14, 12);
+      ctx.fillStyle = "#8a2d3c";
+      ctx.beginPath();
+      ctx.moveTo(lhX - 10, lhTopY + 4);
+      ctx.lineTo(lhX, lhTopY - 8);
+      ctx.lineTo(lhX + 10, lhTopY + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      // Layered rolling sine waves
+      for (let i = 0; i < 6; i++) {
+        const baseY = horizon + i * ((H - horizon) / 6);
+        ctx.beginPath();
+        ctx.moveTo(0, baseY);
+        for (let x = 0; x <= W; x += 20) {
+          const wy = baseY + Math.sin(x * 0.009 + time * (0.7 + i * 0.1) + i) * (5 + i * 1.4);
+          ctx.lineTo(x, wy);
+        }
+        ctx.strokeStyle = `rgba(226, 202, 149, ${(0.08 + i * 0.025).toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
+      // Sailing boat gliding across the water with scroll progress
+      const boatX = lerp(W * 0.24, W * 0.72, smoothstep(oceanT));
+      const boatWaveY = horizon + (H - horizon) * 0.24 + Math.sin(boatX * 0.009 + time * 0.9 + 1) * 7;
+      const boatTilt = Math.cos(boatX * 0.009 + time * 0.9 + 1) * 0.07;
+
+      ctx.save();
+      ctx.translate(boatX, boatWaveY);
+      ctx.rotate(boatTilt);
+
+      // Soft warm lantern reflection on water below hull
+      const refGrad = ctx.createRadialGradient(0, 12, 2, 0, 16, 44);
+      refGrad.addColorStop(0, "rgba(246, 222, 168, 0.22)");
+      refGrad.addColorStop(1, "rgba(246, 222, 168, 0)");
+      ctx.fillStyle = refGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 14, 44, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hull
+      ctx.fillStyle = "#1f2430";
+      ctx.strokeStyle = "rgba(226, 202, 149, 0.55)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-38, -2);
+      ctx.lineTo(42, -2);
+      ctx.lineTo(28, 12);
+      ctx.lineTo(-28, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Mast
+      ctx.strokeStyle = "#e2ca95";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -2);
+      ctx.lineTo(0, -68);
+      ctx.stroke();
+
+      // Main sail (curved slightly with the breeze)
+      ctx.fillStyle = "rgba(246, 242, 233, 0.9)";
+      ctx.beginPath();
+      ctx.moveTo(2, -64);
+      ctx.quadraticCurveTo(32, -34, 26, -8);
+      ctx.lineTo(2, -8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Jib sail
+      ctx.fillStyle = "rgba(235, 224, 200, 0.72)";
+      ctx.beginPath();
+      ctx.moveTo(-2, -56);
+      ctx.quadraticCurveTo(-24, -30, -28, -8);
+      ctx.lineTo(-2, -8);
+      ctx.closePath();
+      ctx.fill();
+
+      // Warm cabin lantern dot
+      ctx.fillStyle = "#ffe8ad";
+      ctx.beginPath();
+      ctx.arc(10, 2, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Etched Compass Rose tracking pointer
+      const cx = W - Math.min(110, W * 0.18);
+      const cy = H - Math.min(110, H * 0.16);
+      const rot = Math.atan2(pointerY - cy, pointerX - cx) + Math.PI * 0.5;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = "rgba(226, 202, 149, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, 38, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.rotate(rot);
+      ctx.fillStyle = "rgba(226, 202, 149, 0.78)";
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.lineTo(5, 0);
+      ctx.lineTo(0, 28);
+      ctx.lineTo(-5, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function updateDOMScenes(prog) {
+      // Progress rail
+      const pct = Math.round(prog * 100);
+      railFill.style.height = `${pct}%`;
+      railPct.textContent = `${String(pct).padStart(2, "0")}%`;
+
+      // Chapter label
+      if (prog < 0.14) chapterLabel.textContent = "00 · Cover";
+      else if (prog < 0.34) chapterLabel.textContent = "01 · The Route";
+      else if (prog < 0.50) chapterLabel.textContent = "02 · The Usual";
+      else if (prog < 0.66) chapterLabel.textContent = "03 · Resonance";
+      else if (prog < 0.84) chapterLabel.textContent = "04 · Open Water";
+      else chapterLabel.textContent = "05 · Finale";
+
+      // Smooth fade windows
+      const coverA = 1 - smoothstep(range(prog, 0.09, 0.15));
+      const routeA = smoothstep(range(prog, 0.13, 0.18)) * (1 - smoothstep(range(prog, 0.30, 0.36)));
+      const latteA = smoothstep(range(prog, 0.33, 0.38)) * (1 - smoothstep(range(prog, 0.46, 0.52)));
+      const choirA = smoothstep(range(prog, 0.49, 0.54)) * (1 - smoothstep(range(prog, 0.62, 0.68)));
+      const oceanA = smoothstep(range(prog, 0.65, 0.70)) * (1 - smoothstep(range(prog, 0.80, 0.86)));
+      const roseA = smoothstep(range(prog, 0.83, 0.89));
+
+      setLayerOpacity(sceneCover, coverA, true, lerp(0, -32, 1 - coverA));
+      setLayerOpacity(sceneRoute, routeA, false, lerp(20, 0, routeA));
+      setLayerOpacity(sceneLatte, latteA, false, lerp(20, 0, latteA));
+      setLayerOpacity(sceneChoir, choirA, true, lerp(20, 0, choirA));
+      setLayerOpacity(sceneOcean, oceanA, true, lerp(20, 0, oceanA));
+      setLayerOpacity(sceneRose, roseA, true, lerp(24, 0, roseA));
+
+      // Route stops copy
+      if (prog >= 0.13 && prog < 0.36) {
+        const rt = range(prog, 0.14, 0.33);
+        if (rt < 0.36) {
+          routeStopTag.textContent = "Stop 01 · Boarding · Upper Campus";
+          routeStopTitle.textContent = "Upper Campus";
+          routeStopCopy.textContent = "The late afternoon light fading across campus as the Jammie pulled away down the hill.";
+        } else if (rt < 0.72) {
+          routeStopTag.textContent = "Stop 02 · Passing · Tugwell Hall";
+          routeStopTitle.textContent = "Tugwell Hall";
+          routeStopCopy.textContent = "An easy conversation that made the ride feel half as long as it actually was.";
+        } else {
+          routeStopTag.textContent = "Stop 03 · Arrival · Avenue Road Residence";
+          routeStopTitle.textContent = "Avenue Road Residence";
+          routeStopCopy.textContent = "One ordinary shuttle trip that quietly became the start of something worth remembering.";
+        }
+      }
+
+      // Latte receipt reveal lines
+      const lt = range(prog, 0.34, 0.49);
+      rl1.classList.toggle("lit", lt > 0.12);
+      rl2.classList.toggle("lit", lt > 0.36);
+      rl3.classList.toggle("lit", lt > 0.58);
+
+      // Sync choir note highlight with scroll
+      if (choirA > 0.4) {
+        const ct = range(prog, 0.51, 0.64);
+        const idx = Math.min(4, Math.floor(ct * 5));
+        if (idx !== activeChoirAuto) {
+          activeChoirAuto = idx;
+          choirBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+          choirLineOut.textContent = choirLines[idx];
+          if (audioCtx && audioCtx.state === "running") {
+            playChoirChord(idx);
+          }
+        }
+      }
+
+      // Sync ocean heading with scroll
+      if (oceanA > 0.4) {
+        const ot = range(prog, 0.67, 0.81);
+        const dirs = ["N", "E", "S", "W"];
+        const idx = Math.min(3, Math.floor(ot * 4));
+        if (idx !== activeOceanAuto) {
+          activeOceanAuto = idx;
+          const d = dirs[idx];
+          headingCards.forEach((c) => c.classList.toggle("active", c.dataset.dir === d));
+          oceanCaption.textContent = oceanMessages[d];
+        }
+      }
+    }
+
+    function renderLoop() {
+      p = prefersReduced ? targetP : lerp(p, targetP, 0.045);
+      time += 0.016;
+
+      drawBackground(p);
+      drawStarsAndMotes(p);
+
+      const coverA = 1 - smoothstep(range(p, 0.09, 0.15));
+      const routeA = smoothstep(range(p, 0.13, 0.18)) * (1 - smoothstep(range(p, 0.30, 0.36)));
+      const latteA = smoothstep(range(p, 0.33, 0.38)) * (1 - smoothstep(range(p, 0.46, 0.52)));
+      const choirA = smoothstep(range(p, 0.49, 0.54)) * (1 - smoothstep(range(p, 0.62, 0.68)));
+      const oceanA = smoothstep(range(p, 0.65, 0.70)) * (1 - smoothstep(range(p, 0.80, 0.86)));
+
+      drawCoverVinyl(coverA);
+      drawRouteScene(range(p, 0.14, 0.33), routeA);
+      drawLatteScene(range(p, 0.34, 0.49), latteA);
+      drawChoirScene(range(p, 0.50, 0.65), choirA);
+      drawOceanScene(range(p, 0.66, 0.83), oceanA);
+
+      updateDOMScenes(p);
+      requestAnimationFrame(renderLoop);
+    }
+
+    window.addEventListener("load", () => {
+      resize();
+      renderLoop();
+    });
+
+    /* =========================================================================
+       7. INTERACTIVE TEXTING INTRO -> MORPH INTO MAIN SITE
+       ========================================================================= */
+    const introOverlay = document.getElementById("introOverlay");
+    const chatShell = document.getElementById("chatShell");
+    const chatStatus = document.getElementById("chatStatus");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatSuggestions = document.getElementById("chatSuggestions");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatSendBtn = document.getElementById("chatSendBtn");
+
+    function updateLockClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const iosStatusTime = document.getElementById("iosStatusTime");
+      if (iosStatusTime) iosStatusTime.textContent = `${hh}:${mm}`;
+    }
+    updateLockClock();
+    setInterval(updateLockClock, 15000);
+
+    // Authentic-feeling synthesized iMessage sound effects (no external files required)
+    function playIMessageSound(type) {
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        if (type === "receive") {
+          // Soft ascending two-note pop
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "send") {
+          // Crisp upward swoosh
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(980, now + 0.11);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (type === "open") {
+          // Subtle glass tap chime
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.07, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        }
+      } catch (e) {}
+    }
+
+    function appendBubble(text, who = "them") {
+      const div = document.createElement("div");
+      div.className = `msg-bubble ${who === "me" ? "msg-me" : "msg-them"}`;
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      playIMessageSound(who === "me" ? "send" : "receive");
+
+      if (who === "me") {
+        const oldDelivered = chatMessages.querySelector(".ios-delivered");
+        if (oldDelivered) oldDelivered.remove();
+        const delivered = document.createElement("div");
+        delivered.className = "ios-delivered";
+        delivered.textContent = "Delivered";
+        chatMessages.appendChild(delivered);
+      }
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function showTyping(durationMs = 1100) {
+      return new Promise((resolve) => {
+        chatStatus.textContent = "Typing…";
+        const bubble = document.createElement("div");
+        bubble.className = "typing-bubble";
+        bubble.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+        chatMessages.appendChild(bubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        setTimeout(() => {
+          bubble.remove();
+          chatStatus.textContent = "iMessage";
+          resolve();
+        }, durationMs);
+      });
+    }
+
+    async function openChatSequence() {
+      await new Promise((r) => setTimeout(r, 900));
+      await showTyping(2600);
+      appendBubble("Hey Siyamthanda… I put together a little something for you.", "them");
+
+      await new Promise((r) => setTimeout(r, 1100));
+      await showTyping(3000);
+      appendBubble("Before I open it up, remind me what the occasion is today? 👀", "them");
+
+      // Enable typing input + optional quick-reply chip
+      chatInput.disabled = false;
+      chatSendBtn.disabled = false;
+      chatInput.placeholder = "iMessage";
+      chatInput.focus();
+
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "suggest-chip";
+      chip.textContent = "It’s my birthday ✨";
+      chip.addEventListener("click", () => {
+        chatInput.value = "It’s my birthday ✨";
+        chatForm.dispatchEvent(new Event("submit"));
+      });
+      chatSuggestions.appendChild(chip);
+    }
+
+    // Launch the full-screen iMessage conversation immediately on load
+    openChatSequence();
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+
+      chatSuggestions.innerHTML = "";
+      chatInput.value = "";
+      chatInput.disabled = true;
+      chatSendBtn.disabled = true;
+      appendBubble(val, "me");
+
+      await new Promise((r) => setTimeout(r, 1000));
+      await showTyping(2800);
+      appendBubble("thats right! Happy birthday!!!!!!", "them");
+
+      // Smooth morph into the main App Birthday website
+      await new Promise((r) => setTimeout(r, 1850));
+      introOverlay.classList.add("morph-out");
+      document.body.classList.remove("intro-locked");
+      setTimeout(() => {
+        introOverlay.style.display = "none";
+      }, 1150);
+    });
+  </script>
+</body>
+</html>
